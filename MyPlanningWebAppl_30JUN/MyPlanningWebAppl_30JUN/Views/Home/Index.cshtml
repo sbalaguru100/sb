@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="mb-4">
+    <h1 class="display-6">Planning Dashboard</h1>
+    <p>Select a module:</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary w-100">Home link</a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="EquipmentSetDefinition" asp-action="Index" class="btn btn-primary w-100">Equipment Set Definition</a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="Home" asp-action="ResourceSceduling" class="btn btn-outline-primary w-100">Resource Sceduling</a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="Home" asp-action="EquipmentScheduling" class="btn btn-outline-primary w-100">Equipment Scheduling</a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="Home" asp-action="IdleTools" class="btn btn-outline-primary w-100">Idle Tools</a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="Home" asp-action="SkuCa" class="btn btn-outline-primary w-100">SKU CA</a>
+    </div>
+</div>

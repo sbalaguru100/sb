@@ -1,0 +1,110 @@
+@model MyPlanningWebAppl_30JUN.Models.EquipmentMasterInputModel
+@{
+    var isModal = (ViewData["IsModal"] as bool?) == true;
+    Layout = isModal ? "_ModalLayout" : "_Layout";
+    ViewData["Title"] = "Modify Equipment Master";
+    var equipmentSetLov = ViewBag.EquipmentSetLov as IReadOnlyList<string> ?? Array.Empty<string>();
+    var headEquipmentLov = ViewBag.HeadEquipmentLov as IReadOnlyList<string> ?? Array.Empty<string>();
+    var moldEquipmentLov = ViewBag.MoldEquipmentLov as IReadOnlyList<string> ?? Array.Empty<string>();
+    var equipmentStatusLov = ViewBag.EquipmentStatusLov as IReadOnlyList<string> ?? Array.Empty<string>();
+}
+
+@if (!isModal)
+{
+    <h2 class="mb-3">Modify Equipment Master</h2>
+}
+
+<form asp-action="Edit" method="post" class="card">
+    <input asp-for="Id" type="hidden" />
+    <input type="hidden" name="modal" value="@isModal.ToString().ToLowerInvariant()" />
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="EquipmentSet" class="form-label"></label>
+                <select asp-for="EquipmentSet" class="form-select">
+                    <option value="">-- Select Equipment Set --</option>
+                    @foreach (var value in equipmentSetLov)
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+                <span asp-validation-for="EquipmentSet" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="EquipmentStatus" class="form-label"></label>
+                <select asp-for="EquipmentStatus" class="form-select">
+                    <option value="">-- Select Equipment Status --</option>
+                    @foreach (var value in equipmentStatusLov)
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+                <span asp-validation-for="EquipmentStatus" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Equipment" class="form-label"></label>
+                <select asp-for="Equipment" class="form-select">
+                    <option value="">-- Select Head Equipment --</option>
+                    @foreach (var value in headEquipmentLov)
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+                <span asp-validation-for="Equipment" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Equipment2" class="form-label"></label>
+                <select asp-for="Equipment2" class="form-select">
+                    <option value="">-- Select Mold Equipment --</option>
+                    @foreach (var value in moldEquipmentLov)
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+                <span asp-validation-for="Equipment2" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Other1" class="form-label"></label>
+                <input asp-for="Other1" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Other2" class="form-label"></label>
+                <input asp-for="Other2" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Other3" class="form-label"></label>
+                <input asp-for="Other3" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Other4" class="form-label"></label>
+                <input asp-for="Other4" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MaintenanceOrg" class="form-label"></label>
+                <input asp-for="MaintenanceOrg" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="MaintenanceStartDate" class="form-label"></label>
+                <input asp-for="MaintenanceStartDate" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="MaintenanceEndDate" class="form-label"></label>
+                <input asp-for="MaintenanceEndDate" class="form-control" />
+            </div>
+        </div>
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <button type="submit" name="actionType" value="Save" class="btn btn-primary">Save</button>
+        <button type="submit" name="actionType" value="Clear" class="btn btn-outline-secondary">Clear</button>
+        <button type="submit" name="actionType" value="Cancel" class="btn btn-outline-danger">Cancel</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

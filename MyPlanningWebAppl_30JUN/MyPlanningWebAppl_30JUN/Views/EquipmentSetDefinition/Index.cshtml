@@ -1,0 +1,429 @@
+@model MyPlanningWebAppl_30JUN.Models.EquipmentSetDefinitionPageViewModel
+@{
+    ViewData["Title"] = "ADS - Equipment Set Definition";
+}
+
+<h2 class="mb-3">ADS - Equipment Set Definition</h2>
+
+<style>
+    .js-selectable-row {
+        cursor: pointer;
+    }
+
+    .js-selectable-row.row-selected > td {
+        background-color: #dbe9ff !important;
+    }
+</style>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success">@statusMessage</div>
+}
+
+<form method="get" asp-action="Index" class="card mb-3">
+    <div class="card-header fw-bold">Search</div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="plant">Plant</label>
+                <select id="plant" name="plant" class="form-select">
+                    <option value="">-- Select Plant --</option>
+                    @foreach (var value in Model.PlantLov)
+                    {
+                        if (string.Equals(Model.Search.Plant, value, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <option value="@value" selected>@value</option>
+                        }
+                        else
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="equipmentSet">Equipment Set</label>
+                <select id="equipmentSet" name="equipmentSet" class="form-select">
+                    <option value="">-- Select Equipment Set --</option>
+                    @foreach (var value in Model.EquipmentSetLov)
+                    {
+                        if (string.Equals(Model.Search.EquipmentSet, value, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <option value="@value" selected>@value</option>
+                        }
+                        else
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="departmentClass">Department Class</label>
+                <select id="departmentClass" name="departmentClass" class="form-select" data-selected="@Model.Search.DepartmentClass">
+                    <option value="">-- Select Department Class --</option>
+                    @foreach (var value in Model.DepartmentClassLov)
+                    {
+                        if (string.Equals(Model.Search.DepartmentClass, value, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <option value="@value" selected>@value</option>
+                        }
+                        else
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="resource">Resource</label>
+                <select id="resource" name="resource" class="form-select">
+                    <option value="">-- Select Resource --</option>
+                    @foreach (var value in Model.ResourceLov)
+                    {
+                        if (string.Equals(Model.Search.Resource, value, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <option value="@value" selected>@value</option>
+                        }
+                        else
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="headEquipment">Head Equipment</label>
+                <select id="headEquipment" name="headEquipment" class="form-select">
+                    <option value="">-- Select Head Equipment --</option>
+                    @foreach (var value in Model.HeadEquipmentLov)
+                    {
+                        if (string.Equals(Model.Search.HeadEquipment, value, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <option value="@value" selected>@value</option>
+                        }
+                        else
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="moldEquipment">Mold Equipment</label>
+                <select id="moldEquipment" name="moldEquipment" class="form-select">
+                    <option value="">-- Select Mold Equipment --</option>
+                    @foreach (var value in Model.MoldEquipmentLov)
+                    {
+                        if (string.Equals(Model.Search.MoldEquipment, value, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <option value="@value" selected>@value</option>
+                        }
+                        else
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="equipmentStatus">Equipment Status</label>
+                <select id="equipmentStatus" name="equipmentStatus" class="form-select">
+                    <option value="">-- Select Equipment Status --</option>
+                    @foreach (var value in Model.EquipmentStatusLov)
+                    {
+                        if (string.Equals(Model.Search.EquipmentStatus, value, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <option value="@value" selected>@value</option>
+                        }
+                        else
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <button type="submit" name="load" value="true" class="btn btn-primary">Load Definition</button>
+            <button type="button" id="openCreateBtn" class="btn btn-success">Add</button>
+            <button type="button" id="editSelectedBtn" class="btn btn-warning">Edit</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </div>
+</form>
+
+@if (!Model.IsLoaded)
+{
+    <div class="alert alert-info">Use "Load Definition" to fetch data.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Select</th>
+                    <th>Plant</th>
+                    <th>Department Class</th>
+                    <th>Equipment Status</th>
+                    <th>Equipment Set</th>
+                    <th>Head Equipment</th>
+                    <th>Mold Equipment</th>
+                    <th>Other 1</th>
+                    <th>Other 2</th>
+                    <th>Other 3</th>
+                    <th>Other 4</th>
+                    <th>Notes</th>
+                    <th>Maintenance Org</th>
+                    <th>Maintenance Start Date</th>
+                    <th>Maintenance End Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Rows.Count == 0)
+                {
+                    <tr>
+                        <td colspan="15" class="text-center">No records found.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var row in Model.Rows)
+                    {
+                        <tr class="js-selectable-row">
+                            <td>
+                                <input type="radio" name="selectedRow" class="form-check-input js-row-select" value="@row.Id" />
+                            </td>
+                            <td>@row.Plant</td>
+                            <td>@row.DepartmentClass</td>
+                            <td>@row.EquipmentStatus</td>
+                            <td>@row.EquipmentSet</td>
+                            <td>@row.Equipment</td>
+                            <td>@row.Equipment2</td>
+                            <td>@row.Other1</td>
+                            <td>@row.Other2</td>
+                            <td>@row.Other3</td>
+                            <td>@row.Other4</td>
+                            <td>@row.Notes</td>
+                            <td>@row.MaintenanceOrg</td>
+                            <td>@(row.MaintenanceStartDate?.ToString("yyyy-MM-dd"))</td>
+                            <td>@(row.MaintenanceEndDate?.ToString("yyyy-MM-dd"))</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3">
+        <div>
+            Page @Model.PageNumber of @Math.Max(1, Model.TotalPages) (Total Rows: @Model.TotalCount)
+        </div>
+        <div class="d-flex gap-2">
+            @if (Model.HasPreviousPage)
+            {
+                <a class="btn btn-outline-primary btn-sm"
+                   asp-action="Index"
+                   asp-route-load="true"
+                   asp-route-pageNumber="@(Model.PageNumber - 1)"
+                   asp-route-plant="@Model.Search.Plant"
+                   asp-route-equipmentSet="@Model.Search.EquipmentSet"
+                   asp-route-departmentClass="@Model.Search.DepartmentClass"
+                   asp-route-resource="@Model.Search.Resource"
+                   asp-route-headEquipment="@Model.Search.HeadEquipment"
+                   asp-route-moldEquipment="@Model.Search.MoldEquipment"
+                   asp-route-equipmentStatus="@Model.Search.EquipmentStatus">Previous</a>
+            }
+            else
+            {
+                <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Previous</button>
+            }
+
+            @if (Model.HasNextPage)
+            {
+                <a class="btn btn-outline-primary btn-sm"
+                   asp-action="Index"
+                   asp-route-load="true"
+                   asp-route-pageNumber="@(Model.PageNumber + 1)"
+                   asp-route-plant="@Model.Search.Plant"
+                   asp-route-equipmentSet="@Model.Search.EquipmentSet"
+                   asp-route-departmentClass="@Model.Search.DepartmentClass"
+                   asp-route-resource="@Model.Search.Resource"
+                   asp-route-headEquipment="@Model.Search.HeadEquipment"
+                   asp-route-moldEquipment="@Model.Search.MoldEquipment"
+                   asp-route-equipmentStatus="@Model.Search.EquipmentStatus">Next</a>
+            }
+            else
+            {
+                <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Next</button>
+            }
+        </div>
+    </div>
+}
+
+<div class="modal fade" id="equipmentMasterModal" tabindex="-1" aria-labelledby="equipmentMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="equipmentMasterModalLabel">Equipment Master</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <iframe id="equipmentMasterFrame" title="Equipment Master" class="w-100 border-0" style="height: 80vh;"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const plantSelect = document.getElementById('plant');
+            const departmentClassSelect = document.getElementById('departmentClass');
+            const openCreateButton = document.getElementById('openCreateBtn');
+            const editButton = document.getElementById('editSelectedBtn');
+            const modalElement = document.getElementById('equipmentMasterModal');
+            const modalTitle = document.getElementById('equipmentMasterModalLabel');
+            const modalFrame = document.getElementById('equipmentMasterFrame');
+            const equipmentMasterModal = (modalElement && window.bootstrap)
+                ? new window.bootstrap.Modal(modalElement)
+                : null;
+
+            function openEquipmentMasterModal(url, title) {
+                if (!equipmentMasterModal || !modalFrame || !modalTitle) {
+                    window.location.href = url;
+                    return;
+                }
+
+                modalTitle.textContent = title;
+                modalFrame.src = url;
+                equipmentMasterModal.show();
+            }
+
+            if (openCreateButton) {
+                openCreateButton.addEventListener('click', function () {
+                    openEquipmentMasterModal('@Url.Action("Create", "EquipmentSetDefinition")?modal=true', 'Create Equipment Master');
+                });
+            }
+
+            if (modalElement && modalFrame) {
+                modalElement.addEventListener('hidden.bs.modal', function () {
+                    modalFrame.src = 'about:blank';
+                });
+
+                modalFrame.addEventListener('load', function () {
+                    if (!equipmentMasterModal || !modalFrame.contentWindow) {
+                        return;
+                    }
+
+                    try {
+                        const url = new URL(modalFrame.contentWindow.location.href);
+                        const path = url.pathname.toLowerCase();
+                        if (path === '/equipmentsetdefinition' || path === '/equipmentsetdefinition/index') {
+                            equipmentMasterModal.hide();
+                            window.location.reload();
+                        }
+                    } catch {
+                        // Keep modal open if URL inspection is not available.
+                    }
+                });
+            }
+
+            async function loadDepartmentClassLov(plantValue) {
+                if (!departmentClassSelect) {
+                    return;
+                }
+
+                const selectedBeforeRefresh = departmentClassSelect.value || departmentClassSelect.dataset.selected || '';
+                const url = '@Url.Action("DepartmentClassLov", "EquipmentSetDefinition")' + '?plant=' + encodeURIComponent(plantValue || '');
+
+                try {
+                    const response = await fetch(url, { method: 'GET' });
+                    if (!response.ok) {
+                        return;
+                    }
+
+                    const values = await response.json();
+                    departmentClassSelect.innerHTML = '';
+
+                    const defaultOption = document.createElement('option');
+                    defaultOption.value = '';
+                    defaultOption.textContent = '-- Select Department Class --';
+                    departmentClassSelect.appendChild(defaultOption);
+
+                    for (const value of values) {
+                        const option = document.createElement('option');
+                        option.value = value;
+                        option.textContent = value;
+                        if (String(value).toUpperCase() === String(selectedBeforeRefresh).toUpperCase()) {
+                            option.selected = true;
+                        }
+
+                        departmentClassSelect.appendChild(option);
+                    }
+
+                    departmentClassSelect.dataset.selected = departmentClassSelect.value;
+                } catch {
+                    // Keep existing options if dynamic load fails.
+                }
+            }
+
+            if (plantSelect && departmentClassSelect) {
+                plantSelect.addEventListener('change', function () {
+                    departmentClassSelect.dataset.selected = '';
+                    loadDepartmentClassLov(plantSelect.value);
+                });
+            }
+
+            const rowSelectors = document.querySelectorAll('.js-row-select');
+
+            function applySelectedRowHighlight() {
+                for (const selector of rowSelectors) {
+                    const row = selector.closest('tr');
+                    if (!row) {
+                        continue;
+                    }
+
+                    row.classList.toggle('row-selected', selector.checked);
+                }
+            }
+
+            for (const selector of rowSelectors) {
+                selector.addEventListener('change', applySelectedRowHighlight);
+
+                const row = selector.closest('tr');
+                if (!row) {
+                    continue;
+                }
+
+                row.addEventListener('click', function (event) {
+                    const target = event.target;
+                    if (target instanceof HTMLElement && target.closest('input[type="radio"]')) {
+                        return;
+                    }
+
+                    selector.checked = true;
+                    applySelectedRowHighlight();
+                });
+            }
+
+            applySelectedRowHighlight();
+
+            if (!editButton) {
+                return;
+            }
+
+            editButton.addEventListener('click', function () {
+                const selected = document.querySelector('.js-row-select:checked');
+                if (!selected) {
+                    alert('Please select a row to edit.');
+                    return;
+                }
+
+                openEquipmentMasterModal('@Url.Action("Edit", "EquipmentSetDefinition")/' + selected.value + '?modal=true', 'Modify Equipment Master');
+            });
+        })();
+    </script>
+}
