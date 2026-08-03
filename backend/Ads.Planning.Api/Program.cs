@@ -4,6 +4,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+// Data access
+builder.Services.AddScoped<Ads.Planning.Api.Data.EquipmentRepository>();
+builder.Services.AddScoped<Ads.Planning.Api.Data.EquipmentSetRepository>();
+
 // CORS for the Vite dev server (React SPA).
 const string SpaCorsPolicy = "SpaCors";
 builder.Services.AddCors(options =>
