@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ads.Planning.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f07b1c381373028f0977a7ae9bd1deea887d8d64")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca07794f4242c075a5f02ae16f89fd5944709b13")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ads.Planning.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ads.Planning.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

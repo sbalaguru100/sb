@@ -7,6 +7,7 @@ builder.Services.AddOpenApi();
 // Data access
 builder.Services.AddScoped<Ads.Planning.Api.Data.EquipmentRepository>();
 builder.Services.AddScoped<Ads.Planning.Api.Data.EquipmentSetRepository>();
+builder.Services.AddScoped<Ads.Planning.Api.Data.ResourceSchedulingRepository>();
 
 // CORS for the Vite dev server (React SPA).
 const string SpaCorsPolicy = "SpaCors";
